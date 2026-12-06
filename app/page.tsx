@@ -10,6 +10,7 @@ const APP_STORE_URL =
 
 type Copy = {
   nav: Record<string, string>;
+  update: { badge: string; title: string; body: string };
   hero: {
     pill: string;
     title: string;
@@ -60,6 +61,11 @@ type Copy = {
 
 const copy: Record<Locale, Copy> = {
   th: {
+    update: {
+      badge: "เวอร์ชัน 1.1",
+      title: "ส่ง V1.1 ให้ Apple ตรวจสอบแล้ว — เพิ่มการรองรับ ChatGPT Bridge",
+      body: "แอป iOS เวอร์ชัน 1.1 ถูกส่งเข้าสู่การตรวจสอบของ App Store แล้ว พร้อมรองรับ ChatGPT Bridge จะเปิดให้อัปเดตทันทีเมื่อ Apple อนุมัติ",
+    },
     nav: {
       features: "ฟีเจอร์",
       overview: "ภาพรวม",
@@ -156,6 +162,11 @@ const copy: Record<Locale, Copy> = {
     },
   },
   en: {
+    update: {
+      badge: "Version 1.1",
+      title: "V1.1 submitted for App Store review — now with ChatGPT Bridge support",
+      body: "The iOS app v1.1 has been submitted to Apple for review and adds ChatGPT Bridge support. It will be available as an update as soon as Apple approves it.",
+    },
     nav: {
       features: "Features",
       overview: "Overview",
@@ -280,6 +291,11 @@ export default function HomePage() {
       <main className="page-shell">
         <section className="hero section">
           <div className="hero-copy">
+            <div className="card" role="status" style={{ marginBottom: 16 }}>
+              <span className="pill">{t.update.badge}</span>
+              <strong style={{ display: "block", marginTop: 8 }}>{t.update.title}</strong>
+              <p style={{ marginTop: 6 }}>{t.update.body}</p>
+            </div>
             <span className="pill">{t.hero.pill}</span>
             <h1>{t.hero.title}</h1>
             <p>{t.hero.description}</p>
