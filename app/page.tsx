@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { AppBar } from "@/components/app-bar";
+import { AppBar, dashboardLabel, dashboardURL } from "@/components/app-bar";
 import { useLocale, type Locale } from "@/components/locale-provider";
 
 const APP_STORE_URL =
@@ -466,6 +466,7 @@ export default function HomePage() {
           </div>
           <nav className="footer-links" aria-label="Footer">
             <strong>{t.footer.links}</strong>
+            <a href={dashboardURL}>{dashboardLabel[locale]}</a>
             <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">{t.nav.appStore}</a>
             <Link href="/support">{t.nav.support}</Link>
             <Link href="/privacy">{t.nav.privacy}</Link>

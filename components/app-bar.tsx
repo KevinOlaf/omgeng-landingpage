@@ -5,6 +5,12 @@ import Link from "next/link";
 import { LanguageToggle } from "@/components/language-toggle";
 import { useLocale, type Locale } from "@/components/locale-provider";
 
+export const dashboardURL = "https://app.budget-note.com/";
+export const dashboardLabel: Record<Locale, string> = {
+  th: "แดชบอร์ด",
+  en: "Dashboard",
+};
+
 type AppBarCopy = {
   subtitle: string;
   features: string;
@@ -71,6 +77,7 @@ export function AppBar({ isHome = false }: { isHome?: boolean }) {
             <Link href="/privacy">{t.privacy}</Link>
             <Link href="/terms">{t.terms}</Link>
           </nav>
+          <a className="dashboard-link" href={dashboardURL}>{dashboardLabel[locale]}</a>
           <LanguageToggle />
         </div>
       </div>
